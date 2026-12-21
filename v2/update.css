@@ -299,30 +299,49 @@ body.page_homepage {font-family:"tt-commons-pro",Lato,Arial,sans-serif;color:#00
 .page_homepage #copyright {background:var(--dark);color:white;font-weight:300;border-top:1px solid #ffffffb3}
 .page_homepage #copyright a {color:white;font-weight:inherit}
 .page_homepage #copyright .matrix .matrixLink-animate::after {content:none}
-@media(max-width:1023px) {
+@media(width < 1024px) {
   :root {--head:58px}
   .page_homepage header .container.v-bar {justify-content:center}
   .v-bar>a img {width:min(235px,75vw)}
   .v-bar nav,.v-bar #header_form {display:none}
-  .v-header .v-dock {position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--dark) url("texture.webp") center/cover;padding-bottom:env(safe-area-inset-bottom)}
+  .v-header .v-dock {
+    --dock-height:54px;
+    --dock-arrow-width:20.5px;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    display:flex;
+    justify-content:center;
+    background:var(--dark) url("texture.webp") center/cover;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
   .page_homepage .v-header .v-dock>:is(a,button) {
     flex:1;
     display:flex;
     align-items:center;
     justify-content:center;
     gap:8px;
-    padding:12px 8px;
-    min-height:48px;
+    box-sizing:border-box;
+    padding:0 8px;
+    height:var(--dock-height);
     font-size:18px;
   }
   .v-dock button {position:relative;isolation:isolate}
   .v-dock button::before {
     content:"";
     position:absolute;
-    inset:0 0 calc(-1 * env(safe-area-inset-bottom)) -12px;
+    inset:0 0 calc(-1 * env(safe-area-inset-bottom)) calc(-1 * var(--dock-arrow-width));
     z-index:-1;
-    background:url("menu.svg") center / 100% 100% no-repeat;
-    opacity:.82;
+    background:var(--dark);
+    clip-path:polygon(
+      var(--dock-arrow-width) 0,
+      100% 0,
+      100% 100%,
+      var(--dock-arrow-width) 100%,
+      var(--dock-arrow-width) var(--dock-height),
+      0 calc(var(--dock-height) / 2)
+    );
   }
   .v-dock svg {width:19px;height:16px}
   #arena-menu {border:0;box-sizing:border-box;width:min(420px,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:20px 24px 50px;text-align:center;color:white;background:var(--blue) url("texture.webp") center/cover}
